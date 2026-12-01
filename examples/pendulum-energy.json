@@ -1,0 +1,1 @@
+{"robot":"double-pendulum","q":[2,1],"dt":0.02,"duration":10,"integrator":"energy","sample":1}

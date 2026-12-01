@@ -1,0 +1,27 @@
+{
+  "name": "jointwise",
+  "version": "0.1.0",
+  "description": "Robot kinematics, dynamics, planning, control and estimation in strict TypeScript with zero runtime dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/VideoGameOutlaw/jointwise.git" },
+  "engines": { "node": ">=22.18" },
+  "bin": { "jointwise": "dist/src/cli/main.js" },
+  "exports": { ".": { "types": "./dist/src/index.d.ts", "default": "./dist/src/index.js" } },
+  "files": ["dist/src", "examples", "README.md", "LICENSE"],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=3 \"test/*.test.ts\"",
+    "build": "tsc -p tsconfig.build.json && node scripts/build-site.mjs",
+    "bench": "node bench/bench.ts",
+    "mutants": "node scripts/mutants.mjs",
+    "figures": "node scripts/figures.ts",
+    "cli": "node src/cli/main.ts",
+    "serve": "node scripts/serve.mjs",
+    "e2e": "playwright test -c e2e/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.0",
+    "typescript": "5.9.3"
+  }
+}
