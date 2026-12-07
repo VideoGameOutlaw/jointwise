@@ -59,7 +59,7 @@ node src/cli/main.ts estimate examples/slam.json --compact
 echo '{"problem":"id","robot":"pendulum","q":[1.57],"v":[0],"a":[0]}' | node src/cli/main.ts solve -
 ```
 
-Exit status is 0 on success, 1 when a problem has no solution, 2 for bad input. [docs/scenes.md](docs/scenes.md) describes every field.
+Exit status is 0 when the command ran, 1 when the result says it failed (`"ok": false`, `"status": "infeasible"`, or a value that is not a number), 2 for bad input. Results that are a list of solutions do not set it: `ik6r` with a target out of reach prints `"count": 0` and still exits with 0, so read `count`. [docs/scenes.md](docs/scenes.md) describes every field.
 
 As a library:
 
